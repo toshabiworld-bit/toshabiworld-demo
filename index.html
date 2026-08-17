@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Toshabi Store - a modern static WooCommerce-style storefront.">
+  <title>Toshabi Store — Modern Online Shop</title>
+  <style>
+    :root{--purple:#5b2bbd;--purple2:#7437dc;--ink:#151515;--muted:#6b6b73;--line:#e8e8ee;--soft:#f5efff;--white:#fff;--max:1390px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+    a{text-decoration:none;color:inherit}button,input,select{font:inherit}.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topbar{background:var(--purple);color:#fff;font-size:14px}.topbar .container{height:38px;display:flex;align-items:center;justify-content:space-between}
+    .topbar span{margin-right:18px}.header{border-bottom:1px solid var(--line)}.mainhead{display:grid;grid-template-columns:280px 1fr auto;gap:35px;align-items:center;padding:22px 0}
+    .brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border:3px solid var(--purple);border-radius:9px;display:grid;place-items:center;color:var(--purple);font-size:25px;font-weight:900}
+    .brand h1{font-size:26px;line-height:1;margin:0}.brand small{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+    .search{height:50px;border:1px solid #dddde5;border-radius:7px;display:flex;overflow:hidden}.search input{border:0;outline:0;padding:0 18px;flex:1;font-size:15px}.search button{width:62px;border:0;background:var(--purple);color:#fff;cursor:pointer;font-size:20px}
+    .head-actions{display:flex;gap:23px;align-items:center}.action{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}.action b{font-size:17px}.badge{background:var(--purple);color:#fff;border-radius:20px;padding:2px 6px;font-size:10px;margin-left:-10px;margin-top:-20px}
+    nav{border-bottom:1px solid var(--line)}nav .container{display:flex;align-items:center;justify-content:space-between;height:55px}.menu{display:flex;gap:42px;font-size:15px;font-weight:600}.menu a{padding:18px 0}.menu a.active,.menu a:hover{color:var(--purple);border-bottom:2px solid var(--purple)}
+    .category-select{padding:9px 13px;border:1px solid var(--line);border-radius:6px;background:#fff}
+    .hero{margin:24px 0 18px;background:linear-gradient(110deg,#f5efff,#eee5ff);border-radius:9px;overflow:hidden;min-height:350px;position:relative;display:grid;grid-template-columns:1fr 1fr}
+    .hero-copy{padding:48px 7%;position:relative;z-index:2}.eyebrow{color:var(--purple);font-weight:800;font-size:14px;letter-spacing:.2px}.hero h2{font-size:50px;line-height:1.05;margin:16px 0 16px;max-width:650px}.hero p{color:#60606a;font-size:16px;line-height:1.6;max-width:580px}.btns{display:flex;gap:16px;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 25px;border-radius:5px;border:1px solid var(--purple);font-weight:700;cursor:pointer}.btn.primary{background:var(--purple);color:#fff}.btn.secondary{background:transparent}
+    .hero-art{display:flex;align-items:center;justify-content:center;padding:20px 30px}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:8px;mix-blend-mode:multiply}
+    .benefits{border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(4,1fr);padding:17px 10px;margin-bottom:22px}.benefit{display:flex;gap:14px;align-items:center;padding:0 28px;border-right:1px solid var(--line)}.benefit:last-child{border:0}.benefit .icon{color:var(--purple);font-size:27px}.benefit strong{display:block;font-size:14px}.benefit small{color:var(--muted);display:block;margin-top:3px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 15px}.section-head h2{margin:0;font-size:25px}.section-head a{color:var(--purple);font-size:14px;font-weight:700}
+    .products{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;position:relative;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0000000d}.product-img{height:190px;display:grid;place-items:center;background:#fafafa}.product-img span{font-size:86px}.sale{position:absolute;top:10px;left:10px;background:var(--purple);color:#fff;border-radius:16px;padding:5px 9px;font-size:11px;font-weight:800}.card-body{padding:14px}.cat{font-size:12px;color:var(--muted)}.card h3{font-size:15px;margin:7px 0}.stars{color:var(--purple);font-size:15px}.stars small{color:var(--muted);font-size:12px}.price{font-weight:800;font-size:18px;margin-top:8px}.old{color:#888;text-decoration:line-through;font-size:13px;margin-left:6px;font-weight:500}
+    .newsletter{margin:60px 0 0;background:#f5efff;padding:42px 0}.newsletter .container{display:flex;justify-content:space-between;align-items:center;gap:30px}.newsletter h2{margin:0 0 6px}.newsletter p{margin:0;color:var(--muted)}.subscribe{display:flex;min-width:430px}.subscribe input{flex:1;border:1px solid #ddd;padding:13px;border-radius:5px 0 0 5px}.subscribe button{border:0;background:var(--purple);color:#fff;padding:0 22px;border-radius:0 5px 5px 0;font-weight:700}
+    footer{background:#17131e;color:#eee;padding:45px 0 25px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:45px}.footer-brand{font-size:23px;font-weight:800}.footer p,.footer a{color:#aaa;font-size:14px;line-height:1.7}.footer h4{margin:0 0 14px}.copyright{border-top:1px solid #332d39;margin-top:30px;padding-top:18px;color:#888;font-size:13px}
+    .toast{position:fixed;right:22px;bottom:22px;background:#17131e;color:#fff;padding:13px 17px;border-radius:7px;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:none}
+    @media(max-width:1100px){.mainhead{grid-template-columns:1fr}.head-actions{justify-content:flex-start}.products{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}.benefits{grid-template-columns:repeat(2,1fr);gap:15px}.benefit:nth-child(2){border:0}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.container{width:min(100% - 28px,var(--max))}.topbar .container{height:auto;padding:8px 0;display:block}.topbar .right{display:none}.menu{gap:18px;overflow:auto;width:100%}nav .container{height:52px}.category-select{display:none}.hero-copy{padding:35px 25px}.hero h2{font-size:38px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product-img{height:150px}.benefits{grid-template-columns:1fr}.benefit{border:0!important}.newsletter .container{display:block}.subscribe{min-width:0;margin-top:20px}.footer-grid{grid-template-columns:1fr}.search{height:46px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><div>🚚 Free Shipping on orders over $50!</div><div class="right">☎ +1 (555) 123-4567 &nbsp; | &nbsp; ✉ support@example.com</div></div></div>
+  <header class="header"><div class="container mainhead">
+    <a class="brand" href="#"><div class="brand-mark">🛍</div><div><h1>Toshabi Store</h1><small>Just another WooCommerce store</small></div></a>
+    <form class="search" id="searchForm"><input id="searchInput" placeholder="Search products..." aria-label="Search products"><button>⌕</button></form>
+    <div class="head-actions"><a class="action" href="#"><b>♙</b> My Account</a><a class="action" href="#"><b>♡</b><span class="badge">0</span> Wishlist</a><a class="action" href="#"><b>🛒</b><span class="badge">0</span> $0.00</a></div>
+  </div></header>
+  <nav><div class="container"><div class="menu"><a class="active" href="#">Home</a><a href="#products">Shop⌄</a><a href="#products">Categories⌄</a><a href="#about">About Us</a><a href="#blog">Blog</a><a href="#contact">Contact Us</a></div><select class="category-select"><option>All Categories</option><option>Electronics</option><option>Accessories</option><option>Clothing</option><option>Shoes</option></select></div></nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow">BIG SALE UP TO 50% OFF</div><h2>Find Best Products<br>For Your Lifestyle</h2><p>Discover amazing products at unbeatable prices. Quality you can trust, style you’ll love!</p><div class="btns"><a class="btn primary" href="#products">Shop Now</a><a class="btn secondary" href="#products">View Categories</a></div></div>
+      <div class="hero-art"><img src="assets/hero-reference.png" alt="Toshabi Store lifestyle shopping promotion"></div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit"><div class="icon">🚚</div><div><strong>Free Shipping</strong><small>On all orders over $50</small></div></div>
+      <div class="benefit"><div class="icon">♢</div><div><strong>Secure Payment</strong><small>100% secure payment</small></div></div>
+      <div class="benefit"><div class="icon">↩</div><div><strong>30 Days Returns</strong><small>30 days money back</small></div></div>
+      <div class="benefit"><div class="icon">♧</div><div><strong>24/7 Support</strong><small>Support online 24 hours</small></div></div>
+    </section>
+
+    <section id="products">
+      <div class="section-head"><h2>Featured Products</h2><a href="#products">View All Products →</a></div>
+      <div class="products" id="productGrid"></div>
+    </section>
+  </main>
+
+  <section class="newsletter"><div class="container"><div><h2>Stay in the loop</h2><p>Get product updates and special offers delivered to your inbox.</p></div><form class="subscribe" id="subscribeForm"><input type="email" placeholder="Your email address" required><button>Subscribe</button></form></div></section>
+
+  <footer id="contact"><div class="container footer-grid">
+    <div><div class="footer-brand">Toshabi Store</div><p>A clean, modern static storefront template inspired by WooCommerce. Ready for GitHub Pages and easy to customize.</p></div>
+    <div><h4>Shop</h4><a href="#products">All Products</a><br><a href="#products">Electronics</a><br><a href="#products">Accessories</a><br><a href="#products">Clothing</a></div>
+    <div><h4>Information</h4><a href="#about">About Us</a><br><a href="#blog">Blog</a><br><a href="#contact">Contact</a><br><a href="#">Privacy Policy</a></div>
+    <div><h4>Contact</h4><p>+1 (555) 123-4567<br>support@example.com<br>Mon–Fri, 9am–6pm</p></div>
+  </div><div class="container copyright">© 2026 Toshabi Store. Static demo storefront.</div></footer>
+  <div class="toast" id="toast"></div>
+
+<script>
+const products=[
+  {name:"Smart Watch Series 6",cat:"Electronics",price:"$199.00",icon:"⌚",reviews:24},
+  {name:"Wireless Headphones",cat:"Electronics",price:"$79.00",old:"$99.00",sale:"-20%",icon:"🎧",reviews:15},
+  {name:"Stylish Backpack",cat:"Accessories",price:"$49.00",icon:"🎒",reviews:10},
+  {name:"Polarized Sunglasses",cat:"Accessories",price:"$29.00",icon:"🕶️",reviews:18},
+  {name:"Men's Hoodie",cat:"Clothing",price:"$42.50",old:"$50.00",sale:"-15%",icon:"🧥",reviews:12},
+  {name:"Casual White Shoes",cat:"Shoes",price:"$59.00",icon:"👟",reviews:20}
+];
+const grid=document.getElementById("productGrid");
+function render(list){
+  grid.innerHTML=list.map(p=>`<article class="card">${p.sale?`<div class="sale">${p.sale}</div>`:""}<div class="product-img"><span>${p.icon}</span></div><div class="card-body"><div class="cat">${p.cat}</div><h3>${p.name}</h3><div class="stars">★★★★★ <small>(${p.reviews})</small></div><div class="price">${p.price}${p.old?` <span class="old">${p.old}</span>`:""}</div></div></article>`).join("");
+}
+render(products);
+const toast=document.getElementById("toast");
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
+document.getElementById("searchForm").addEventListener("submit",e=>{
+  e.preventDefault();const q=document.getElementById("searchInput").value.toLowerCase().trim();
+  const result=products.filter(p=>(p.name+" "+p.cat).toLowerCase().includes(q));
+  render(q?result:products);showToast(q?(result.length?`${result.length} product(s) found`:"No products found"):"Showing all products");
+});
+document.getElementById("subscribeForm").addEventListener("submit",e=>{e.preventDefault();e.target.reset();showToast("Thanks for subscribing!")});
+</script>
+</body>
+</html>
